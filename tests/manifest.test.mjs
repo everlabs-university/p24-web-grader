@@ -154,6 +154,16 @@ const PUBLIC_LABELS = {
     'Safe text rendering',
     'Empty state',
   ],
+  pr11: [
+    'Normalized expense test',
+    'Empty title test',
+    'Invalid amount test',
+    'Total calculation test',
+    'Empty ledger test',
+    'Case-insensitive search test',
+    'Blank search test',
+    'Non-mutating search test',
+  ],
 };
 
 const PR05_BEHAVIOURS = [
@@ -222,6 +232,17 @@ const PR10_BEHAVIOURS = [
   'renders an empty state and hides more when nothing matches',
 ];
 
+const PR11_BEHAVIOURS = [
+  'student check catches an untrimmed expense title',
+  'student check catches acceptance of a blank expense title',
+  'student check catches acceptance of a zero expense amount',
+  'student check catches concatenation instead of numeric addition',
+  'student check catches a wrong total for an empty ledger',
+  'student check catches case-sensitive search',
+  'student check catches a blank query returning no entries',
+  'student check catches search that mutates the source order',
+];
+
 async function writePublished(root, text) {
   await writeFile(join(root, 'published.json'), text, 'utf8');
 }
@@ -232,11 +253,11 @@ async function writeRubric(root, labId, text) {
 }
 
 describe('shipped grader manifest', () => {
-  it('loads the published PR10 manifest cumulatively', async () => {
+  it('loads the published PR11 manifest cumulatively', async () => {
     assert.deepStrictEqual(await loadPublished(GRADER_ROOT), {
       schemaVersion: 1,
-      graderVersion: '2026.11.27.1',
-      labs: ['pr01', 'pr02', 'pr03', 'pr04', 'pr05', 'pr06', 'pr07', 'pr08', 'pr09', 'pr10'],
+      graderVersion: '2026.12.03.1',
+      labs: ['pr01', 'pr02', 'pr03', 'pr04', 'pr05', 'pr06', 'pr07', 'pr08', 'pr09', 'pr10', 'pr11'],
     });
   });
 
@@ -251,6 +272,7 @@ describe('shipped grader manifest', () => {
     ['pr08', 'Practical 8 — GitHub Profile Explorer', PR08_BEHAVIOURS],
     ['pr09', 'Practical 9 — Typed Expense Tracker', PR09_BEHAVIOURS],
     ['pr10', 'Practical 10 — Performance Catalog', PR10_BEHAVIOURS],
+    ['pr11', 'Practical 11 — Testing Workbench', PR11_BEHAVIOURS],
   ]) {
     it(`loads ${labId} as eight ten-point behaviours with a 48 pass mark`, async () => {
       const rubric = await loadRubric(GRADER_ROOT, labId);

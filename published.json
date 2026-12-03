@@ -1,5 +1,5 @@
 {
   "schemaVersion": 1,
-  "graderVersion": "2026.11.27.1",
-  "labs": ["pr01", "pr02", "pr03", "pr04", "pr05", "pr06", "pr07", "pr08", "pr09", "pr10"]
+  "graderVersion": "2026.12.03.1",
+  "labs": ["pr01", "pr02", "pr03", "pr04", "pr05", "pr06", "pr07", "pr08", "pr09", "pr10", "pr11"]
 }

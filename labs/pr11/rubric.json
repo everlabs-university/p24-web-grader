@@ -1,0 +1,16 @@
+{
+  "id": "pr11",
+  "title": "Practical 11 — Testing Workbench",
+  "maxPoints": 80,
+  "passPoints": 48,
+  "tests": [
+    { "fullName": "student check catches an untrimmed expense title", "label": "Normalized expense test", "points": 10 },
+    { "fullName": "student check catches acceptance of a blank expense title", "label": "Empty title test", "points": 10 },
+    { "fullName": "student check catches acceptance of a zero expense amount", "label": "Invalid amount test", "points": 10 },
+    { "fullName": "student check catches concatenation instead of numeric addition", "label": "Total calculation test", "points": 10 },
+    { "fullName": "student check catches a wrong total for an empty ledger", "label": "Empty ledger test", "points": 10 },
+    { "fullName": "student check catches case-sensitive search", "label": "Case-insensitive search test", "points": 10 },
+    { "fullName": "student check catches a blank query returning no entries", "label": "Blank search test", "points": 10 },
+    { "fullName": "student check catches search that mutates the source order", "label": "Non-mutating search test", "points": 10 }
+  ]
+}
